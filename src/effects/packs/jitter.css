@@ -1,0 +1,16 @@
+@keyframes te-jitter {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  11% { transform: translate(-0.07em, 0.05em) rotate(-2.4deg); }
+  23% { transform: translate(0.08em, -0.06em) rotate(2deg); }
+  36% { transform: translate(-0.05em, -0.08em) rotate(-1.5deg); }
+  49% { transform: translate(0.07em, 0.07em) rotate(2.2deg); }
+  62% { transform: translate(-0.08em, 0.03em) rotate(-1.8deg); }
+  76% { transform: translate(0.05em, -0.05em) rotate(1.3deg); }
+  88% { transform: translate(-0.03em, 0.03em) rotate(-0.8deg); }
+}
+
+.te-effect[data-effect="jitter"][data-playing="true"] .te-unit {
+  animation: te-jitter var(--te-duration) linear both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+  transform-origin: center;
+}

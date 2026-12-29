@@ -1,0 +1,57 @@
+/* Portable Text Effects DOM contract. Shared by the Obsidian plugin and browser demo. */
+
+.te-effect {
+  --te-duration: 700ms;
+  --te-delay: 0ms;
+  --te-stagger: 0ms;
+}
+
+.te-unit {
+  position: relative;
+}
+
+/* Units only need boxes while moving. At rest they return to inline flow so
+   shaping and line breaking are as close to ordinary text as possible. */
+.te-effect[data-playing="true"] .te-unit {
+  display: inline-block;
+}
+
+.te-decoration {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Live Preview cannot always place decoration widgets inside a unit; keep the
+   widget itself as the positioning context in that case. */
+.te-decoration-widget {
+  position: relative;
+  display: inline-block;
+  left: auto;
+  top: auto;
+}
+
+/* Effect-only spans use the highlight solely as a container. Native coloured
+   highlights do not receive this class and keep Obsidian's colour styling. */
+.te-effect.te-effect-only,
+.cm-highlight.te-effect-only,
+.cm-highlight:has(.te-effect-only) {
+  background-color: transparent !important;
+  color: inherit !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  --highlight-background: transparent;
+}
+
+@media print {
+  .te-effect,
+  .te-effect * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

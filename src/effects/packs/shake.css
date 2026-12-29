@@ -1,0 +1,14 @@
+@keyframes te-shake {
+  0%, 100% { transform: translateX(0); }
+  14% { transform: translateX(-0.16em); }
+  28% { transform: translateX(0.15em); }
+  42% { transform: translateX(-0.12em); }
+  56% { transform: translateX(0.1em); }
+  70% { transform: translateX(-0.06em); }
+  84% { transform: translateX(0.04em); }
+}
+
+.te-effect[data-effect="shake"][data-playing="true"] .te-unit {
+  animation: te-shake var(--te-duration) cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+}

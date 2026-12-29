@@ -1,0 +1,9 @@
+{
+  "id": "text-effects",
+  "name": "Text Effects",
+  "version": "0.1.0",
+  "minAppVersion": "1.14.0",
+  "description": "Render iMessage-style animated text effects in Reading view and Live Preview using plain Markdown highlights.",
+  "author": "Text Effects contributors",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,13 @@
+@keyframes te-nod {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  25% { transform: translateY(-0.32em) scaleY(1.08); }
+  48% { transform: translateY(0.1em) scaleY(0.97); }
+  68% { transform: translateY(-0.12em) scaleY(1.03); }
+  84% { transform: translateY(0.03em); }
+}
+
+.te-effect[data-effect="nod"][data-playing="true"] .te-unit {
+  animation: te-nod var(--te-duration) cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+  transform-origin: center bottom;
+}

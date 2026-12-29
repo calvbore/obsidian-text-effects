@@ -1,0 +1,9 @@
+# Added by git-profile plugin
+.opencode/git-profile.local.json
+node_modules/
+dist/
+web-dist/
+.env
+.env.*
+!.env.example
+*.log

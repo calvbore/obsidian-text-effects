@@ -1,0 +1,11 @@
+@keyframes te-explode {
+  0%, 100% { transform: translate(0, 0) rotate(0) scale(1); }
+  28% { transform: translate(calc(var(--te-x) * 0.12em), calc(var(--te-y) * 0.12em)) rotate(0) scale(1.2); }
+  58% { transform: translate(calc(var(--te-x) * 0.72em), calc(var(--te-y) * 0.72em)) rotate(calc(var(--te-rot) * 1deg)) scale(0.9); }
+  78% { transform: translate(calc(var(--te-x) * 0.16em), calc(var(--te-y) * 0.16em)) rotate(calc(var(--te-rot) * 0.25deg)) scale(1.04); }
+}
+
+.te-effect[data-effect="explode"][data-playing="true"] .te-unit {
+  animation: te-explode var(--te-duration) cubic-bezier(0.25, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+}

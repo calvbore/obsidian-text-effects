@@ -1,0 +1,12 @@
+@keyframes te-small-shrink {
+  0% { transform: scale(1); }
+  38% { transform: scale(0.76); }
+  68% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.te-effect[data-effect="small"][data-playing="true"] .te-unit {
+  animation: te-small-shrink var(--te-duration) cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+  transform-origin: center 60%;
+}

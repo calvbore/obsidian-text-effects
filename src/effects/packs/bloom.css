@@ -1,0 +1,12 @@
+@keyframes te-bloom {
+  0%, 100% { transform: scale(1) translateY(0); text-shadow: 0 0 0 transparent; }
+  42% { transform: scale(calc(1.18 + var(--te-seed) * 0.22)) translateY(-0.05em); text-shadow: 0 0 0.35em currentColor; }
+  68% { transform: scale(0.98) translateY(0); text-shadow: 0 0 0 transparent; }
+  82% { transform: scale(1.04); }
+}
+
+.te-effect[data-effect="bloom"][data-playing="true"] .te-unit {
+  animation: te-bloom var(--te-duration) cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  animation-delay: calc(var(--te-delay) + var(--te-index) * var(--te-stagger));
+  transform-origin: center 65%;
+}

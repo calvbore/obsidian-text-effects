@@ -1,0 +1,31 @@
+{
+  "name": "obsidian-text-effects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "iMessage-style inline text effects for Obsidian",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "release": "node scripts/build.mjs --release",
+    "link": "node scripts/link-vault.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "css-tree": "^3.1.0"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.36.0",
+    "@types/css-tree": "^3.2.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "obsidian": "^1.8.7",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

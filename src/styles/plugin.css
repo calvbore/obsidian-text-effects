@@ -1,0 +1,338 @@
+/* Obsidian-only UI styling. Not part of the portable effect contract. */
+
+.te-settings h3 {
+  margin: 1.6em 0 0.6em;
+}
+
+.te-settings-note,
+.te-modal-help,
+.te-empty-state {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+}
+
+.te-library-actions,
+.te-modal-actions,
+.te-conflict-actions .te-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.te-library-actions {
+  justify-content: flex-start;
+  margin: 8px 0 4px;
+}
+
+.te-small-button,
+.te-icon-button {
+  font-family: inherit;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  background: var(--interactive-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--button-radius, 6px);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.te-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+}
+
+.te-small-button:hover,
+.te-icon-button:hover {
+  background: var(--interactive-hover);
+}
+
+.te-small-button.mod-cta {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+.te-small-button.mod-warning {
+  color: var(--text-warning, var(--text-normal));
+}
+
+.te-effect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.te-effect-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  overflow: hidden;
+}
+
+.te-effect-card-error {
+  border-color: var(--text-error);
+}
+
+.te-effect-disabled {
+  opacity: 0.68;
+}
+
+.te-preview-box {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 16px 14px;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.te-preview-target {
+  display: inline-block;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.te-effect-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px 12px 12px;
+  gap: 4px;
+}
+
+.te-effect-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.te-effect-name {
+  font-weight: 600;
+}
+
+.te-badge {
+  padding: 1px 6px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  border-radius: 999px;
+}
+
+.te-badge-muted {
+  color: var(--text-faint);
+}
+
+.te-effect-description {
+  flex: 1;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.te-effect-meta {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.te-effect-error {
+  margin: 0;
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  word-break: break-word;
+}
+
+.te-effect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.te-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 2px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.modal.te-editor-modal {
+  width: min(760px, 94vw);
+}
+
+.te-editor-content {
+  max-height: 78vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.te-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.te-field-row .setting-item {
+  padding: 8px 0;
+}
+
+.te-preview-setting .setting-item-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.te-preview-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.te-preview-wrap .te-preview-box {
+  flex: 1;
+  min-height: 64px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 6px);
+}
+
+.te-css-editor,
+.te-import-text,
+.te-export-text {
+  width: 100%;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.te-css-editor {
+  min-height: 230px;
+}
+
+.te-import-text {
+  min-height: 160px;
+  margin-top: 8px;
+}
+
+.te-export-text {
+  min-height: 280px;
+}
+
+.te-editor-errors {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+
+.te-editor-errors ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.te-editor-errors p {
+  margin: 6px 0;
+}
+
+.te-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.te-modal-actions {
+  margin-top: 14px;
+}
+
+.te-conflict-actions p {
+  margin: 6px 0;
+}
+
+.te-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 56vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.te-picker-item {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text-normal);
+  text-align: left;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  cursor: pointer;
+}
+
+.te-picker-item:hover,
+.te-picker-item:focus-visible {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.te-picker-preview {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px 8px;
+  background: var(--background-primary);
+  border-radius: var(--radius-s, 6px);
+  overflow: hidden;
+}
+
+.te-picker-preview .te-preview-target {
+  font-size: 1.05em;
+}
+
+.te-picker-name {
+  font-weight: 600;
+}
+
+.te-picker-description {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+@media (max-width: 520px) {
+  .te-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .te-picker-item {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: 4px;
+  }
+
+  .te-picker-preview {
+    grid-row: auto;
+  }
+}
