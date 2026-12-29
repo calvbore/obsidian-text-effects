@@ -2,6 +2,12 @@
 
 iMessage-style inline text effects for Obsidian 1.14+, rendered in Reading view and Live Preview while leaving Source mode untouched.
 
+## Installation
+
+**Via [BRAT](https://github.com/TfTHacker/obsidian42-brat):** install and enable BRAT, run **BRAT: Add Beta Plugin**, and enter `calvbore/obsidian-text-effects`.
+
+**Manual:** download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/calvbore/obsidian-text-effects/releases) into `<vault>/.obsidian/plugins/text-effects/`, then enable Text Effects in Obsidian's community plugins settings. Requires Obsidian 1.14 or later.
+
 ## Usage
 
 Write an effect inside a Markdown highlight:
@@ -36,6 +42,13 @@ Open **Settings → Text Effects → Effects** to create, duplicate, edit, impor
 A custom effect is CSS-only. Its rules must be scoped beneath `.te-effect`, keyframes must start with `te-<id>`, and remote assets, `@import`, and infinite animations are rejected. The core generates `.te-unit` elements with CSS variables such as `--te-index`, `--te-count`, `--te-duration`, `--te-stagger`, `--te-delay`, `--te-x`, `--te-y`, `--te-rot`, and `--te-seed`. Optional decoration slots receive `--te-sx`, `--te-sy`, `--te-srot`, `--te-sscale`, and `--te-sdelay`.
 
 Single effects can be exported/imported as a portable bundle; the whole custom library can also be exported as a backup. See `PLAN.md` for the full contract and product outline.
+
+## Releasing
+
+1. Ensure `manifest.json`, `package.json`, and `versions.json` agree on the new `x.y.z` version.
+2. Run `npm run typecheck && npm test && npm run release`.
+3. Commit and push `main`, then create and push tag `x.y.z` (no `v` prefix).
+4. Create a **published** GitHub release for that tag and attach `dist/main.js`, `dist/manifest.json`, and `dist/styles.css`. BRAT can then install from `calvbore/obsidian-text-effects`.
 
 ## Development
 

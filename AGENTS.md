@@ -25,3 +25,9 @@
 - `npm run dev` writes `main.js`, `manifest.json`, `styles.css`, and `.hotreload` into `dist/`; Hot Reload reloads after its debounce. Runtime settings/custom effects arrive in `dist/data.json` through the symlink, so never clean or recreate `dist/` during dev and never commit it. Use `npm run release` only when producing distributable files without `.hotreload`.
 - `Text Effects Demo.md` is the dedicated demo note in the test vault. Do not modify existing vault notes or fixtures.
 - Unit tests and the browser demo are the fast inner loop; Obsidian is required for real adapter checks. The browser demo can be served from `web-dist/` with any static server.
+
+## Releases
+
+- Keep `manifest.json`, `package.json`, and the new `versions.json` entry on the same `x.y.z` version. Run `npm run typecheck && npm test && npm run release`, commit, and push `main`.
+- Create and push tag `x.y.z` (no `v` prefix), then create a **published** GitHub release for it with assets `dist/main.js`, `dist/manifest.json`, and `dist/styles.css`. A tag alone is not enough; BRAT requires the published release and assets.
+- BRAT install slug: `calvbore/obsidian-text-effects`.
